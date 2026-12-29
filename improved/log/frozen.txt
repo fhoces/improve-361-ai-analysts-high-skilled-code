@@ -1,0 +1,96 @@
+FROZEN NOTE, study 361, Grennan and Michaely, "Artificial Intelligence and High-Skilled Work: Evidence from Analysts"
+Clock (from the command date, pasted as printed): Mon Dec 28 16:52:57 PST 2026
+
+VERSION
+Swiss Finance Institute Research Paper 20-84, dated August 26, 2020, 74 pages (the version the census score names).
+Copy read: the NHH copy saved on the project disk on 2026-11-20, sha256 f792b3addeef39132127353c44153c5ac562956417922d999f9a84c1c3b9f289.
+The 2019 conference version (database/files/361/2.pdf) and the March 2021 Cambridge copy were not used for the build.
+
+SEARCH FOR MATERIALS (2026-12-28, 8 requests): GitHub repository search, two queries: 0. DataCite search: 0 candidates. Crossref: only the
+SSRN DOI 10.2139/ssrn.3681574, no journal version. One web search (two sites left out by the project's rules): no journal version, no package. The first
+author's site (jilliangrennan.com) lists the paper as "2026" with an SSRN link only, while four other papers there carry "Data & Code" links.
+Harvard Dataverse search API: answer not JSON (unchecked). openICPSR search: HTTP 500 (unchecked, for the browser).
+No package of the authors exists that the score does not know. Route 3 (data private, method described): code of ours, level 4 at most.
+
+GATE (precedents 64 and 4640). Each step of the main output is described: the AI exposure measure (TipRanks count of social media posts per
+stock and quarter, top quartile per quarter, share of an analyst's stocks), the instrument (share of the analyst's stocks with below-median
+USA Today headline length in the quarter), the outcome (analyst stops appearing in IBES), the controls, the fixed effects, the estimator (2SLS),
+the clustering. What is left open are parameters of stated steps (listed below as switches), not steps with no procedure. The gate passes.
+The post count itself is a field the data provider (TipRanks) supplies; which posts it links to a stock is the provider's rule and is input data.
+
+MAIN NUMBER
+Table II, Panel B (IV), Column (1), page 41 of the PDF: coefficient of "Stocks covered with high AI intensity" on "Analyst quits",
+0.029** (robust SE clustered by analyst 0.014); first-stage F 2135.9; t on IV 46.2; 73,778 analyst-quarters; 5,938 analysts.
+Companion cell, same code: Panel B, Column (3), accurate analysts quit, 0.054*** (0.017). Every cell of Table II (both panels, six columns)
+is produced by the same code.
+Units: both the outcome and the share of high-AI stocks are in standard deviations (text p.18 reads 0.029 as standard deviations of
+quitting per standard deviation of AI intensity; 0.029 x 19.3% = 0.56 points, the "0.6%" of the text).
+Match rule (if the code is ever run on the authors' data): within 4 percent and the same sign, and since 0.029 has two digits, it must round
+to 0.029; SE reported beside it. This build cannot be run on the data: the data are private (TipRanks, given by a firm in which an author holds
+equity) and licensed (IBES, CRSP, Compustat through WRDS; USA Today headlines from an unnamed news database). No printed target can be met.
+Level after: 4, mark "our code, never run on the authors' data".
+
+INPUTS (none public; made-up files of the same shape for tests)
+1. IBES detail EPS file (WRDS ibes.det_epsus): ticker, cusip, analys, estimator, fpi, value, fpedats, anndats, actual, anndats_act.
+2. Stock price at end of quarter (CRSP monthly file through a cusip link): cusip, date, prc (negative prc = bid-ask midpoint, take absolute).
+3. Stock two-digit SIC (CRSP/Compustat): cusip, sic.
+4. TipRanks social media posts per stock and quarter: ticker, quarter, n_posts (column names unknown: mapped in the settings file).
+5. USA Today headlines linked to stocks (source unnamed in the paper): ticker, date, headline.
+6. Institutional Investor All-star nominations keyed to the IBES analyst code: analys, year (the name match through the 2015 IBES cross-link
+   file is a preparation step left to the user; the paper does not describe it).
+
+CHOICES LEFT OPEN BY THE STUDY (switch name = default; place in the paper; why)
+S1 sample_start, sample_end = 2010Q1, 2016Q4 (Section I and Table I).
+S2 coverage_fpi = ["6","1"]: an analyst covers a stock in a quarter when the analyst issues an EPS forecast (quarterly FPI 6 or annual FPI 1)
+   for it with an announcement date in the quarter. The paper says only "IBES". Option: one FPI only.
+S3 quit_timing = "last_seen": Analyst Leaves = 1 in the analyst's last quarter with any IBES forecast (Appendix A; equation (1): "decision to
+   end her career ... in quarter t"). Last appearance looked for over the whole IBES file, also after 2016Q4 (Appendix A). Option: "first_absent".
+S4 ai_quartile_population = "covered_stocks": top quartile of posts within the quarter over the stocks in the analyst panel (IBES-covered).
+   Option: "all_tipranks". Appendix A: "top quartile of AI intensity in a given quarter". Cut at >= the 75th percentile.
+S5 missing_posts = "zero": a covered stock with no TipRanks record has 0 posts. Option: "drop" (left out of numerator and denominator).
+S6 headline_agg = "mean" headline length of the stock's USA Today headlines in the quarter; headline_unit = "chars" (p.12 gives characters).
+   Options: "median", "min"; "words".
+S7 headline_median_scope = "quarter": the median is over stock-quarters with headlines in the same quarter (p.14 "below median headline length
+   in a given quarter"). Option: "pooled". Strictly below the median counts as short.
+S8 no_headline = "zero": a covered stock without a USA Today headline in the quarter counts as not short. Option: "drop".
+S9 accuracy_error = "own_forecast": analyst accuracy uses the analyst's own last quarterly forecast (FPI 6) before the actual is announced,
+   |forecast - actual| / price at the end of the previous quarter, averaged over the analyst's stocks in the quarter (Appendix A). Section I
+   speaks of the consensus forecast; option "consensus".
+S10 accurate_rule: top 25% = the 25% of analysts with the smallest mean error among all analysts with an error in quarter t-1 (Appendix A).
+   An analyst with no error in t-1 is not accurate. Option threshold_pct = 25.
+S11 small_eps_filter = "accuracy_only": stocks whose |consensus forecast - actual| < $0.10 are left out of the accuracy average (Section I.A).
+   Option "off". Consensus = mean of analysts' last forecasts for that stock and quarter.
+S12 stocks_covered_window = "quarter" (Table I marks it Q, mean 8.6); Appendix A says "during the year": option "year". Same for industries.
+S13 early_career_years = 3: early career = general experience below 3 years. Not defined in the paper.
+S14 general experience = years since the analyst's first IBES forecast (whole file), measured at the quarter.
+S15 times_nominated = count of All-star years up to and including the quarter's year.
+S16 main_industry = the two-digit SIC with most of the analyst's stocks in the quarter; ties to the lowest code.
+S17 time_fe = "year" (Table II says year fixed effects; equation (1) says quarter): option "quarter".
+S18 employer = the IBES estimator code; employer fixed effects in columns 2, 4, 6.
+S19 standardize = "both": outcome and share of high-AI stocks divided by their SD over the estimation sample. The instrument is not
+   standardized (does not change the second-stage coefficient).
+S20 winsorize = controls at 1 and 99 percent over the pooled sample; shares and indicators are not winsorized.
+S21 se: cluster by analyst, Stata-style small-sample factor G/(G-1) x (N-1)/(N-K) with K counting the fixed-effect dummies; first-stage F
+   = square of the clustered t on the instrument (46.2^2 = 2134 against the printed 2135.9, so one instrument and a Wald F).
+S22 drop_singletons = False (fixed effects as dummies).
+S23 OLS Panel A: same sample, same controls and fixed effects, same standardization.
+
+TESTS THAT MUST FAIL WHEN AN ERROR IS PLANTED (made-up data, values worked by hand in test/)
+T1 quit flag on the right quarter: a hand panel of three analysts, known last quarters; "first_absent" must fail the test.
+T2 top quartile per quarter: a hand quarter with 8 stocks; a pooled quartile must fail.
+T3 accuracy at t-1: a hand case where t and t-1 ranks differ; using quarter t must fail.
+T4 2SLS on simulated data with a known effect (true beta 0.30 in SD units, endogenous error): the estimate within 3 SE of the truth, OLS
+   biased away; a second-stage that uses the instrument as regressor (reduced form) must fail.
+T5 2SLS point estimate and clustered SE equal those of an independent computation with statsmodels (OLS on the first-stage fitted value gives
+   the point estimate; the SE is checked against a direct sandwich formula on the structural residuals).
+T6 a missing input file stops the run with a clear message.
+
+WHAT I HAD SEEN BEFORE THIS NOTE: Table II and Table I of the 2020 text and the wiki's reading of the 2019 version. No result of our code exists.
+
+ADDED AFTER THE FREEZE (Mon Dec 28 16:57:33 PST 2026), nothing above changed:
+- S9b, forgotten above: the quarter an analyst's error belongs to. Default "forecast" (quarter of the analyst's last quarterly forecast before
+  the actual); option "actual" (quarter the actual is announced). Appendix A says only "in quarter t-1".
+- T4: the first simulated test let a planted reduced form pass, because the made-up first stage was near 1 in standard-deviation units.
+  The simulated first stage was made stronger (1.5 instead of 0.6); the planted error is now caught. This is a change of the test data, not of the code.
+- A planted error for T5 (no small-sample factor) was added; T5 catches it.
+- No result of the authors' data exists; every number produced is from made-up files.

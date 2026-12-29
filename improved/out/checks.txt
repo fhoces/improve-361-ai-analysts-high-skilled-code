@@ -1,0 +1,20 @@
+check	result	detail
+T1	passed	quits [('A', '2010Q2'), ('B', '2010Q3'), ('D', '2010Q3'), ('E', '2010Q1')], expected [('A', '2010Q2'), ('B', '2010Q3'), ('D', '2010Q3'), ('E', '2010Q1')]
+T2	passed	high-AI stock-quarters ['S6/2011Q1', 'S6/2011Q2', 'S7/2011Q1', 'S7/2011Q2'], expected ['S6/2011Q1', 'S6/2011Q2', 'S7/2011Q1', 'S7/2011Q2'] (cut at the 75th percentile within each quarter)
+T3	passed	A quits 2010Q2 accurate in 2010Q1 -> 1; D quits 2010Q3 accurate in 2010Q2 -> 1; B, E -> 0; B All-star quit -> 1
+T4	passed	IV 0.2674 (se 0.0162) against truth 0.2658; OLS -0.4287 biased
+T6	passed	STOP: input file(s) missing in /var/folders/cv/d0tqsndn64l4t1nykrpx0h000000gp/T/
+T7	passed	short flags [(('S0', '2011Q1'), 1.0), (('S0', '2011Q2'), 1.0), (('S1', '2011Q1'), 0.0), (('S1', '2011Q2'), 0.0), (('S2', '2011Q1'), 1.0), (('S2', '2011Q2'), 0.0), (('S3', '2011Q1'), 0.0), (('S3', '2011Q2'), 0.0), (('S4', '2011Q1'), 0.0)]
+T8	passed	F quit in 2010Q1: 0 (want 0); H experience in 2010Q1: 5.22 (want above 5)
+T5	passed	column 2: IV 0.096541/0.096541, se 0.030168/0.030168; OLS 0.047970/0.047970, se 0.017102/0.017102 (ours/independent)
+T1 planted: quit flagged one quarter early	passed	test caught it
+T2 planted: quartile pooled over quarters	passed	test caught it
+T3 planted: accuracy of quarter t, not t-1	passed	test caught it
+T3 planted: largest errors called accurate	passed	test caught it
+T4 planted: reduced form taken for the IV estimate	passed	test caught it
+T5 planted: no small-sample factor	passed	test caught it
+T7 planted: stocks without a headline left out in silence	passed	test caught it
+T7 planted: median pooled over quarters	passed	test caught it
+T8 planted: last appearance from FPI 6 and 1 only	passed	test caught it
+T8 planted: first appearance from FPI 6 and 1 only	passed	test caught it
+main number	not computed	Table II, Panel B, column 1: 0.029 (0.014), 73,778 analyst-quarters. The data are private and licensed; our code never ran on them.

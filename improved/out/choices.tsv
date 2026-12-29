@@ -1,0 +1,25 @@
+id	switch	default	place in the paper (August 2020 version)	options
+S1	sample_start, sample_end	2010Q1, 2016Q4	Section I; Table I	stated
+S2	coverage_fpi	FPI 6 and 1	Section I.A says only IBES	one FPI only
+S3	quit_timing	last_seen, last quarter with any IBES forecast (every FPI, whole file)	Appendix A, Analyst Leaves; equation (1)	first_absent
+S4	ai_quartile_population	covered_stocks	Appendix A, Percent of stocks with high AI data intensity	all_tipranks
+S5	missing_posts	zero	not stated	drop
+S6	headline_agg, headline_unit	mean, chars	Section II, p.12 (mean 51 characters)	median, min; words
+S7	headline_median_scope	quarter, median over the stock-quarter mean lengths	Section II, p.14 ("below median headline length in a given quarter"); the median over all headlines of the quarter is another reading, not built (second check)	pooled
+S8	no_headline	zero	not stated; the stock-level IV is defined only for stocks with headlines, so with zero the share also rises with USA Today coverage (second check)	drop: the share of short stocks is over stocks with a headline, the share of high-AI stocks stays over all covered stocks, and analyst-quarters with no headline stock leave the estimate
+S9	accuracy_error	own_forecast, the analyst's last quarterly forecast (FPI 6) before the actual	Appendix A (forecasts one to eight quarters out, originals, confirmations and revisions; only the last FPI 6 forecast is used here, second check); Section I.A speaks of the consensus	consensus
+S9b	accuracy_quarter	forecast	Appendix A, quarter t-1 (added after the freeze)	actual
+S10	accurate_top_pct	25, smallest mean error, ties in	Appendix A	other percent
+S11	small_eps_filter	accuracy_only, 0.10	Section I.A	off
+S12	stocks_covered_window	quarter	Table I (Q); Appendix A says year	year
+S13	early_career_years	3	not defined in the paper	any number
+S14	general experience	years since the first IBES forecast of any FPI, at quarter end	Appendix A	fixed in code
+S15	times_nominated	All-star years up to the quarter's year	Appendix A	fixed in code
+S16	main industry	two-digit SIC with most stocks, ties to lowest	equation (1), not defined	fixed in code
+S17	time_fe	year	Table II footer; equation (1) says quarter	quarter
+S18	employer	IBES estimator code, most frequent in the quarter	equation (1)	fixed in code
+S19	standardize	both outcome and share	text p.18	none
+S20	winsor_pct	1, 99 on continuous controls, pooled	Section I	other cut
+S21	standard errors	clustered by analyst, Stata small-sample factor; F = t squared	Table II footer; 46.2^2 = 2134 against 2135.9	fixed in code
+S22	drop_singletons	False	not stated	not built
+S23	Panel A OLS	same sample, controls, fixed effects	Table II	fixed in code

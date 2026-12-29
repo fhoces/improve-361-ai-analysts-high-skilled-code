@@ -1,0 +1,8 @@
+file	public address	date	sha256
+fake/allstars.csv	none: made up by test/make_fake.py, seed 1	2026-12-28	3d7165ac1894b576125c5f7318f3fab12139792d0b7827dac5386146ab32b6bf
+fake/crsp_prices.csv	none: made up by test/make_fake.py, seed 1	2026-12-28	ace6f95f56c9e9dba8624cbf5eb4a22f642de3a636ad50b4636cdb5dfa991859
+fake/ibes_det_epsus.csv	none: made up by test/make_fake.py, seed 1	2026-12-28	927cb60087d7f4edbee4a61b8c27a371816cbc34dddecb7029407cac8214fa9d
+fake/sic_codes.csv	none: made up by test/make_fake.py, seed 1	2026-12-28	039a03d6d3ed01aa678f4c53c099b0a1a3ede95b4db8b4b733c53988057d0337
+fake/tipranks_posts.csv	none: made up by test/make_fake.py, seed 1	2026-12-28	65da8892281104e81b9469664e45baabb93a353dccc8cf4b6375cefdd8d48612
+fake/usatoday_headlines.csv	none: made up by test/make_fake.py, seed 1	2026-12-28	1e65a2953106c081c871c0c541b7e058a7fc325b04332e95f8bd3d44b3b3c67c
+(real inputs)	none public: IBES, CRSP, Compustat (licensed, WRDS); TipRanks posts (private, given by the firm); USA Today headlines (source not named); Institutional Investor All-star lists		

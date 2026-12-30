@@ -5,14 +5,14 @@
 | Study | Artificial Intelligence and High-Skilled Work: Evidence from Analysts |
 | Authors | Jillian Grennan and Roni Michaely, 2020 |
 | Version used | Swiss Finance Institute Research Paper 20-84, August 26, 2020 (https://www.sfi.ch/en/publications/n-20-84-artificial-intelligence-and-high-skilled-work-evidence-from-analysts) |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code written from the paper for the main table, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code written from the paper for the main table, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.84 dollars at API list prices: 2.37 for the searches, the code and its checks and 2.47 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code and no data, and their data are private or licensed. This repository adds Python code, written from the paper, that goes from the records the paper describes to every cell of Table II (analysts leaving the profession and the share of their stocks with high AI intensity, OLS and IV). It has been tested only on made-up files, so the score rises to 4 and the published result is not computed.
+The authors published no code and no data, and their data are private or licensed. This repository adds Python code, written from the paper, that goes from the records the paper describes to every cell of Table II (analysts leaving the profession and the share of their stocks with high AI intensity, OLS and IV). It has been tested only on made-up files, so the score rises to 3 and the published result is not computed.
 
 ## 2. What the authors published
 The paper and its internet appendix (variable definitions in Appendix A). No code, no data, no availability statement. Searches on 28 December 2026: GitHub repository search (two queries, nothing), DataCite (nothing), Crossref (only the working-paper DOI, no journal version), one web search (no journal version, no package), the first author's web page (the paper is listed with a working-paper link only, while four of the author's other papers carry data and code links), the Harvard Dataverse search (the answer could not be read) and openICPSR (the search page returned an error). Earlier searches by the census (November 2026) found no materials either. Part of the data comes from TipRanks, a firm in which one author holds equity, as the paper's first page states.
